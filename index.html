@@ -28,9 +28,53 @@
     </head>
     <body>
         <main>
-            <input id="player1-name">
-            <input id="player2-name">
-            <input id="player3-name">
+            <!-- Start Screen -->
+            <div id="start-screen">
+                <h1>Trivia Takedown</h1>
+                <label>Player 1: <input id="player1-name" type="text"></label>
+                <label>Player 2: <input id="player2-name" type="text"></label>
+                <label>Player 3: <input id="player3-name" type="text"></label>
+                <button id="start-btn">Start</button>
+            </div>
+
+            <!-- Board -->
+             <div id="board-container" style="display:none;">
+                <table id="jeopardy-board"></table>
+             </div>
+
+             <!-- Displays -->
+              <div id="scores-container" style="display:none;"></div>
+              <p id="current-turn" style="display:none;"></p>
+
+            <!-- Question Modal -->
+             <div id="question-modal" style="display:none;">
+                <h2 id="question-text"></h2>
+                <ul id="options-list"></ul>
+                <div id="timer-bar"></div>
+                <div id="feedback-message"></div>
+             </div>
+             <!-- Wager Modal -->
+            <div id="wager-modal" style="display:none;">
+                <p id="wager-prompt"></p>
+                <input id="wager-amount" type="number">
+                <button id="submit-wager">Wager</button>
+            </div>
+
+            <!-- Final Jeopardy Modal -->
+            <div id="final-modal" style="display:none;">
+                <h2 id="final-category"></h2>
+                <div id="final-question-container" style="display:none;">
+                <h2 id="final-question-text"></h2>
+                <ul id="final-options-list"></ul>
+                </div>
+            </div>
+
+            <!-- Results -->
+            <div id="result-container" style="display:none;">
+                <h2>Final Scores</h2>
+                <div id="winner-announce"></div>
+                <button id="restart-btn">Restart</button>
+            </div>
         </main>
     </body>
 </html>

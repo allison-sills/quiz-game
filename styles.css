@@ -1,0 +1,147 @@
+/* General reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #000033; /* dark blue background */
+  color: white;
+  text-align: center;
+}
+
+/* Start Screen */
+#start-screen {
+  padding: 50px;
+}
+
+#start-screen input {
+  margin: 5px;
+  padding: 5px;
+}
+
+#start-btn, #restart-btn, #submit-wager {
+  padding: 10px 20px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+/* Jeopardy Board */
+#board-container {
+  margin-top: 20px;
+}
+
+#jeopardy-board {
+  border-collapse: collapse;
+  margin: auto;
+  background: #0000cc; /* deep blue */
+}
+
+#jeopardy-board th {
+  background: #000099;
+  color: white;
+  padding: 15px;
+  font-size: 1.2rem;
+}
+
+#jeopardy-board td {
+  border: 2px solid #000066;
+  padding: 20px;
+  font-size: 1.5rem;
+  color: gold;
+  text-align: center;
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+#jeopardy-board td:hover {
+  filter: brightness(1.2);
+}
+
+#jeopardy-board td.answered {
+  background: gray;
+  color: white;
+  cursor: default;
+  filter: none;
+}
+
+/* Scores */
+#scores-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+#scores-container div {
+  margin: 0 10px;
+  padding: 10px;
+  background: #000099;
+  border: 2px solid gold;
+  min-width: 120px;
+}
+
+/* Modals */
+#question-modal, #wager-modal, #final-modal, #result-container {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  color: black;
+  padding: 20px;
+  border: 2px solid black;
+  z-index: 10;
+  display: none;
+  max-width: 500px;
+  width: 80%;
+}
+
+#question-modal ul, #final-options-list {
+  list-style: none;
+  padding: 0;
+}
+
+#question-modal li, #final-options-list li {
+  background: #e0e0e0;
+  margin: 5px 0;
+  padding: 10px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+#question-modal li:hover, #final-options-list li:hover {
+  background: #ccc;
+}
+
+/* Overlay for modals */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: 5;
+  display: none;
+}
+
+/* Timer Bar */
+#timer-bar {
+  height: 10px;
+  width: 100%;
+  background: green;
+  margin-top: 10px;
+  transition: background 1s linear;
+}
+
+/* Animation for Daily Double flash */
+@keyframes reveal {
+  0%, 100% { background: yellow; }
+  50% { background: red; }
+}
+
+.daily-double {
+  animation: reveal 1s infinite;
+}
